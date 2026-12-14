@@ -11,6 +11,14 @@ from typing import Callable
 
 from environment.physics import Action, Config, GameState, Side
 
+import torch
+from neural.model import NeuralNetwork
+
+_ckpt = torch.load("data/intercept_mlp.pt")
+_model = NeuralNetwork()
+_model.load_state_dict(_ckpt["weights"])
+_model.eval()
+
 Controller = Callable[[GameState, Config, Side], Action]
 
 
@@ -30,5 +38,21 @@ def ball_follower(state: GameState, cfg: Config, side: Side) -> Action:
     if state.ball_y < paddle_y - dead_zone:
         return Action.UP
     if state.ball_y > paddle_y + dead_zone:
+        return Action.DOWN
+    return Action.STAY
+
+def mlp_controller(state: GameState, cfg: Config, side:Side):
+    if state.ball_vx < 0:
+        predicted_y = cfg.height/2
+    else:
+        x = torch.tensor([[state.ball_x, state.ball_y, state.ball_vx, state.ball_vy]]).dtype=torch.float32
+        x = (x - _ckpt["x_mean"]) / (_ckpt["x_std"] + 1e-8)
+        with torch.no_grad():
+            predicted_y = _model(x).item() * 600
+    paddle_y = state.right_y
+    dead_zone = cfg.paddle_speed
+    if predicted_y < paddle_y - dead_zone:
+        return Action.UP
+    if predicted_y > paddle_y + dead_zone:
         return Action.DOWN
     return Action.STAY

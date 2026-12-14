@@ -8,6 +8,8 @@ from matplotlib import pyplot as plt
 
 import numpy as np
 
+from neural.NeuralNetwork import NeuralNetwork
+
 df = pd.read_csv("data/intercepts.csv")
 print(df.head())
 
@@ -36,21 +38,6 @@ train_ds, val_ds, test_ds = random_split(dataset, [train_size, val_size, test_si
 train_dataloader=DataLoader(train_ds, batch_size=batch_size, shuffle=True)
 val_dataloader=DataLoader(val_ds, batch_size=batch_size, shuffle=False)
 test_dataloader=DataLoader(test_ds, batch_size=batch_size, shuffle=False)
-
-class NeuralNetwork(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.model_layers = nn.Sequential(
-            nn.Linear(X_tensor.shape[1], 32),
-            nn.ReLU(),
-            nn.Linear(32, 15),
-            nn.ReLU(),
-            nn.Linear(15, y_tensor.shape[1])
-        )
-
-    def forward(self, x):
-        output = self.model_layers(x)
-        return output
 
 model = NeuralNetwork()
 
