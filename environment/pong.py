@@ -19,7 +19,7 @@ import argparse
 import numpy as np
 import pygame
 
-from environment.controllers import Controller, ball_follower
+from environment.controllers import Controller, ball_follower, mlp_controller
 from environment.physics import Action, Config, GameState, Side, new_game, step
 
 TICKS_PER_SECOND = 60  # physics rate; fixed, independent of the frame rate
@@ -125,7 +125,7 @@ def main() -> None:
     args = parser.parse_args()
 
     left = keyboard_controller(pygame.K_w, pygame.K_s) if args.left == "human" else ball_follower
-    right = keyboard_controller(pygame.K_UP, pygame.K_DOWN) if args.right == "human" else ball_follower
+    right = keyboard_controller(pygame.K_UP, pygame.K_DOWN) if args.right == "human" else mlp_controller
     run(left, right, Config(), args.seed)
 
 

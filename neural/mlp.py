@@ -8,7 +8,7 @@ from matplotlib import pyplot as plt
 
 import numpy as np
 
-from neural.NeuralNetwork import NeuralNetwork
+from neural.model import NeuralNetwork
 
 df = pd.read_csv("data/intercepts.csv")
 print(df.head())
