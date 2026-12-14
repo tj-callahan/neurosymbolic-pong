@@ -1,0 +1,10 @@
+name = "PongProofs"
+version = "0.1.0"
+defaultTargets = ["pongproofs"]
+
+[[lean_lib]]
+name = "PongProofs"
+
+[[lean_exe]]
+name = "pongproofs"
+root = "Main"
