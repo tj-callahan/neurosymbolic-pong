@@ -45,7 +45,7 @@ def mlp_controller(state: GameState, cfg: Config, side:Side):
     if state.ball_vx < 0:
         predicted_y = cfg.height/2
     else:
-        x = torch.tensor([[state.ball_x, state.ball_y, state.ball_vx, state.ball_vy]]).dtype=torch.float32
+        x = torch.tensor([[state.ball_x, state.ball_y, state.ball_vx, state.ball_vy]],dtype=torch.float32)
         x = (x - _ckpt["x_mean"]) / (_ckpt["x_std"] + 1e-8)
         with torch.no_grad():
             predicted_y = _model(x).item() * 600

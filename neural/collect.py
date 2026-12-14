@@ -15,7 +15,7 @@ import pandas as pd
 
 from environment.physics import Action, Config, Side, new_game, serve, step
 
-NUM_GAMES = 10_000
+NUM_GAMES = 50_000
 OUT = Path("data/intercepts.csv")
 
 cfg = Config()
@@ -28,10 +28,14 @@ for _ in range(NUM_GAMES):
     state = serve(state, cfg, rng, toward=Side.RIGHT)
 
     # Randomise where the ball starts, so the data covers the whole court.
+    speed = rng.uniform(cfg.serve_speed, cfg.max_ball_speed)
+    angle = rng.uniform(-cfg.max_bounce_angle, cfg.max_bounce_angle)
     state = replace(
         state,
-        ball_x=rng.uniform(cfg.width * 0.2, cfg.width * 0.6),
+        ball_x=rng.uniform(cfg.paddle_margin + cfg.paddle_width, cfg.width * 0.8),
         ball_y=rng.uniform(cfg.ball_radius, cfg.height - cfg.ball_radius),
+        ball_vx=speed * np.cos(angle),
+        ball_vy=speed * np.sin(angle),
     )
 
     # Inputs: the ball at the start.
