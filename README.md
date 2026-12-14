@@ -1,0 +1,1 @@
+This is just a small placeholder for now. This is a self-directed project by me, a high school student in the US fascinated with the intersection of AI and formal logic. Thanks to all who take the time to pass this repo by.
