@@ -1,3 +1,8 @@
+from torch import nn
+
+from neural.mlp import X_tensor
+from neural.mlp import y_tensor
+
 class NeuralNetwork(nn.Module):
     def __init__(self):
         super().__init__()
